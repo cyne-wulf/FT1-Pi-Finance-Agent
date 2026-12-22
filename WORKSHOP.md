@@ -1,15 +1,12 @@
-# FT1 Pi Finance Agent Workshop Flow
+# Investigate a public company with Pi
 
-This workshop teaches attendees how to run and customize a Pi-powered due diligence agent. The baseline path requires no uploads, paid API keys, account signup, local files, or other blocking setup. Lightweight preference questions are allowed when they help attendees shape the visual diligence artifact.
+Start with Cloudflare. Run the same analysis twice with one change to your investor profile. Compare the risks each version brings to the top.
 
-## Goals
+[Setup and packages](README.md) · [Workshop guide](https://github.com/cyne-wulf/Build-Your-Own-Financial-Agent-Workshop)
 
-- Run a self-contained public-company diligence demo.
-- Walk through a visual diligence page that shows how the agent gathered public evidence.
-- Understand the role of skills, agents, templates, memory, and MCP tools.
-- Customize the investor profile or target company after the baseline demo.
+## 1. Open the project
 
-## 1. Clone And Run The Repo
+Use a practice directory with [Pi](https://pi.dev/) installed and a model configured. Review the project settings and extensions before granting access.
 
 ```bash
 git clone https://github.com/cyne-wulf/FT1-Pi-Finance-Agent
@@ -17,117 +14,59 @@ cd FT1-Pi-Finance-Agent
 pi
 ```
 
-Explain that the repo is configured locally for Pi through:
+The [project settings](.pi/settings.json) load the extensions. The [finance connections](.mcp.json) provide access to public filings and economic data. The [diligence skill](.agents/skills/due-diligence/SKILL.md) describes the research steps.
 
-- `.pi/settings.json`
-- `.mcp.json`
-- `.agents/skills/due-diligence/SKILL.md`
-- `.pi/demo-profile.md`
+## 2. Run the Cloudflare case
 
-## 2. Run The Cloudflare Demo
-
-Prompt:
+Enter this prompt in Pi. You can accept the defaults in the [sample investor profile](.pi/demo-profile.md).
 
 ```text
 Use the due-diligence skill to run examples/demo-cloudflare-dd.md.
 ```
 
-Expected result:
+Open `outputs/cloudflare-dd-demo/index.html` in your browser. Keep the adjacent `assets` directory with the page. Save a copy of the entire output directory before the second run so you can compare both results.
 
-- `outputs/cloudflare-dd-demo/index.html`
-- Local assets at `outputs/cloudflare-dd-demo/assets/styles.css` and `outputs/cloudflare-dd-demo/assets/demo.js`
-- Hero verdict, KPI tiles, Pi work timeline, evidence map, raw-to-analysis cards, diligence lanes, risk heatmap, embedded memo, red flags, open questions, next diligence requests, and source log
-- At least one chart when public financial or market data is available
+## 3. Check a claim
 
-The agent should not require attendee preparation. It may ask optional preference questions, but it must proceed from defaults if no extra input is provided.
+1. Pick a number from the memo, such as annual revenue.
+2. Find its evidence card and open the filing or earnings release in the source log.
+3. Check the dates, units and arithmetic. If a source failed to load, record the gap.
+4. Find an inference based on that number. What else would you need to test it?
 
-## 3. Walk Through The HTML Diligence Page
+The [source hierarchy](.agents/skills/due-diligence/references/source-quality.md) explains when to use a filing, a company page or a market-data provider.
 
-Discuss:
+## 4. Understand the research tools
 
-- Hero verdict: the recommendation, confidence, timestamp, and one-line thesis.
-- Pi work timeline: how profile loading, evidence planning, web search, SEC/MCP pulls, parsing, lane analysis, chart rendering, and synthesis build trust.
-- Evidence map: which claims came from SEC filings, investor relations, product pages, market data, or risk sources.
-- Raw-to-analysis cards: how a public excerpt or metric becomes a parsed fact and then an investment interpretation.
-- Charts: where financial or market data is available, and what is a sourced metric versus an inference.
-- Final judgment: how red flags, open questions, and next diligence requests temper the recommendation.
+| Task | Tool |
+| --- | --- |
+| Search the web and save citations | `pi-web-access` |
+| Choose a research focus | `pi-ask-user` |
+| Access finance tools as needed | `pi-mcp-adapter` |
+| Look up filings, XBRL facts and economic series | `publicfinance` and `sec-edgar` |
+| Plot a sourced figure | `@walterra/pi-charts` |
+| Split research into independent questions | `pi-multiagent`, optional |
 
-Use `.agents/skills/due-diligence/references/source-quality.md` to explain the source hierarchy.
+## 5. Change one investor criterion
 
-## 4. Discuss Public Evidence Gathering
+In [.pi/demo-profile.md](.pi/demo-profile.md), add one criterion such as “Prioritize evidence of paid developer adoption over product announcements.” Keep the company and time period the same, then repeat the first prompt.
 
-Show how the workflow uses:
+Which risks moved up the list? Did the agent find new evidence, or did it interpret the same evidence differently?
 
-- `pi-web-access` for public web evidence and cited source gathering
-- `pi-ask-user` for lightweight preference capture and input-data prompts
-- `pi-mcp-adapter` for lazy finance MCP access
-- `publicfinance` for filings, XBRL facts, Treasury rates, BLS data, and macro snapshots
-- `sec-edgar` for filing discovery, section extraction, company facts, insider transactions, and filing search
-- `@walterra/pi-charts` for simple charts
-- `pi-multiagent` for optional diligence lanes
+## 6. Try another company
 
-No step requires local file uploads, local spreadsheets, sample PDFs, paid API keys, account signup, private data rooms, or attendee-owned files.
-
-## 5. Modify The Investor Profile
-
-Open `.pi/demo-profile.md` and change the style. Example:
-
-```markdown
-Investment lens:
-- Early-stage AI infrastructure investor
-- Values developer adoption, usage intensity, technical moat, and credible monetization
-- Skeptical of undifferentiated model-wrapper claims
-```
-
-Rerun:
+Keep the investor profile and change the target.
 
 ```text
-Use the due-diligence skill to run examples/demo-cloudflare-dd.md.
+Run the same self-contained diligence workflow for Datadog (DDOG). Use only public sources. Do not request uploads, paid data subscriptions or private files.
 ```
 
-Discuss how the artifact emphasis changed, including the dashboard, evidence cards, lane summaries, and embedded memo.
+Compare the products, financial trends and competitive risks. Identify a question that the public record cannot answer.
 
-## 6. Modify The Target Company
+## 7. Extend the exercise
 
-Prompt:
+- Add a customer-retention or security question in [.pi/agents/](.pi/agents/).
+- Change a chart or table in [the report template](templates/demo-page.html).
+- Add a downside scenario to [the memo](templates/investment-memo.md).
+- Tighten the [evidence rules](.agents/skills/due-diligence/references/source-quality.md).
 
-```text
-Run the same self-contained diligence workflow for Datadog (`DDOG`). Do not require uploads, API keys, account signup, private data rooms, or local files.
-```
-
-Discuss what changed in:
-
-- Market framing
-- Product differentiation
-- Financial profile
-- Competition
-- Red flags
-
-## 7. Optional Extension
-
-Pick one:
-
-- Add a new diligence lane in `.pi/agents/`
-- Add a new artifact section in `templates/demo-page.html`
-- Add a new memo section in `templates/investment-memo.md`
-- Tighten evidence rules in `.agents/skills/due-diligence/references/source-quality.md`
-- Add a sector-specific rubric in `.agents/skills/due-diligence/references/`
-
-Recommended lane ideas:
-
-- `dd-customer.md` for customer proof and case-study analysis
-- `dd-security.md` for cybersecurity incident and trust posture
-- `dd-ai-infra.md` for AI infrastructure adjacency
-
-## Wrap-Up
-
-Close by reinforcing the core pattern:
-
-1. Encode default assumptions.
-2. Ask only useful, lightweight preference questions.
-3. Make evidence gathering explicit.
-4. Prefer public primary sources.
-5. Separate facts from inferences.
-6. Make the output auditable with citations and source logs.
-7. Make the agent's work visible for non-technical attendees.
-8. Customize the agent through plain Markdown, HTML, CSS, and JS templates.
+Finish with one finding, one source and one open question. Keep any investment decision with a human reviewer.

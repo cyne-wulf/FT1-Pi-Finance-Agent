@@ -1,8 +1,10 @@
 # FT1 Pi Finance Agent
 
-This is a clone-and-run GitHub template repo for a Pi-powered public-company due diligence demo. The default workflow researches Cloudflare (`NET`) and produces a polished visual HTML diligence artifact using Internet-accessible public data only. The page shows both the final investment judgment and the work Pi performed to reach it.
+Use Pi to research a public company, check the evidence behind a memo and see how the analysis changes when you change the investor profile. The first example uses Cloudflare (NET).
 
-The demo is frictionless: attendees can run the default Cloudflare prompt immediately, and the agent will not require paid API keys, account signup, local document uploads, sample PDFs, or spreadsheet files. The agent may ask lightweight preference questions when they help personalize the diligence artifact.
+[Step-by-step exercise](WORKSHOP.md) · [FT1 slides](https://github.com/cyne-wulf/FT1-Slides) · [Workshop guide](https://github.com/cyne-wulf/Build-Your-Own-Financial-Agent-Workshop)
+
+Start with [Pi](https://pi.dev/) and a configured model. The exercise uses public sources and needs no paid financial data subscription or private documents. Your model provider may require a login or charge for usage.
 
 ## Quick Start
 
@@ -12,7 +14,7 @@ cd FT1-Pi-Finance-Agent
 pi
 ```
 
-First prompt:
+In Pi, enter the following prompt.
 
 ```text
 Use the due-diligence skill to run examples/demo-cloudflare-dd.md.
@@ -26,22 +28,12 @@ Use the due-diligence skill to run examples/demo-cloudflare-dd.md.
 - Searches public Internet sources and public filings.
 - Uses lazy finance MCP servers through `pi-mcp-adapter`.
 - Produces `outputs/cloudflare-dd-demo/index.html` plus local CSS/JS assets.
-- Shows a hero verdict, KPI tiles, Pi work timeline, evidence map, raw-to-analysis cards, diligence-lane summaries, risk heatmap, embedded memo, open questions, next diligence requests, and source log.
+- Links the memo to reported figures, charts, risks, open questions and a source log.
 - Renders at least one simple chart when public financial or market data is available.
 
-## Data Sources
+## Data sources
 
-The default demo uses only Internet-accessible data:
-
-- Public web pages
-- SEC filings
-- Investor relations pages
-- Public financial data
-- Public market data
-- Public macro data
-- Public PDFs reachable from the Internet
-
-The default demo does not use local document uploads, sample PDFs, spreadsheet workflows, paid services, account signup, private data rooms, or attendee-provided files.
+Start with filings and company financial releases. Public product documentation describes what a company offers. Check adoption and revenue claims against reported results. Date market data and flag any missing sources.
 
 ## Pi Packages
 
@@ -54,7 +46,7 @@ The default demo does not use local document uploads, sample PDFs, spreadsheet w
 - `npm:@walterra/pi-charts` for simple Vega-Lite charts.
 - `npm:pi-multiagent` for optional parallel diligence lanes.
 
-The default bundle includes `pi-ask-user`, because asking attendees what they want to research or how they want the artifact framed can make the demo feel customized and reactive. It intentionally does not include `pi-docparser`, because the baseline demo should not rely on local files.
+You can accept the default profile or answer the optional questions to change the emphasis of the research.
 
 ## MCP Servers
 
@@ -83,7 +75,7 @@ Try changing:
 - `templates/investment-memo.md` to change the embedded memo shape.
 - `.agents/skills/due-diligence/references/source-quality.md` to tighten source rules.
 
-## Manual Test Prompts
+## Try another run
 
 ```text
 Use the due-diligence skill to run examples/demo-cloudflare-dd.md.
@@ -97,15 +89,6 @@ Run the same self-contained diligence workflow for Datadog (`DDOG`). Do not requ
 Customize the demo profile for early-stage AI infrastructure investing, then rerun the Cloudflare visual diligence artifact.
 ```
 
-## Acceptance Criteria
+## Check your work
 
-- Fresh clone can start Pi from the repo root.
-- The default Cloudflare demo runs without requiring attendee preparation.
-- Optional preference questions are allowed, but blocking setup requests are not.
-- The agent only uses Internet-accessible sources.
-- The Cloudflare demo creates a visual HTML artifact plus assets.
-- The artifact includes citations, source log, curated raw evidence, parsed facts, red flags, open questions, next diligence requests, and an embedded memo.
-- The page visibly shows Pi's evidence plan, searches, SEC/MCP pulls, parsing, lane analysis, chart rendering, and synthesis.
-- Finance MCP tools are available lazily through `pi-mcp-adapter`.
-- At least one chart is generated when public financial data is available.
-- The repo clearly documents how to customize the agent after the baseline demo.
+Open `outputs/cloudflare-dd-demo/index.html`. Pick one number in the memo and trace it through the chart to a filing. Check its units and period. Then pick one conclusion and ask what new evidence would change it. Keep the output local until you have reviewed its contents.
